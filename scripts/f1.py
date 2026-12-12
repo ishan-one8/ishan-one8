@@ -174,9 +174,10 @@ def hero(redbull_logo, rb_w):
 SECTIONS = [
     ("about", "01", "THE DRIVER", "SECTOR 1  ·  ABOUT"),
     ("work", "02", "THE GARAGE", "SECTOR 2  ·  PROJECTS"),
-    ("stack", "03", "POWER UNIT", "SECTOR 3  ·  TOOLKIT"),
-    ("numbers", "04", "TELEMETRY", "LIVE  ·  FROM GITHUB"),
-    ("activity", "05", "THE SEASON", "CONTRIBUTIONS  ·  STREAKS"),
+    ("oss", "03", "PIT CREW", "SECTOR 3  ·  OPEN SOURCE"),
+    ("stack", "04", "POWER UNIT", "SECTOR 4  ·  TOOLKIT"),
+    ("numbers", "05", "TELEMETRY", "LIVE  ·  FROM GITHUB"),
+    ("activity", "06", "THE SEASON", "CONTRIBUTIONS  ·  STREAKS"),
 ]
 
 
@@ -227,8 +228,8 @@ def driver(redbull_logo, rb_w):
     rows = [
         ("DRIVER", "Ishan Kumar"),
         ("NUMBER", "18"),
-        ("ROLE", "Developer · Builder · Product thinker"),
-        ("SPECIALITY", "Python, web products & AI experiments"),
+        ("ROLE", "Developer · ML for science · Open source"),
+        ("SPECIALITY", "Python, PyTorch & web products"),
         ("RACE PLAN", "Learn  ›  Build  ›  Ship  ›  Improve"),
     ]
     rws = []
@@ -304,13 +305,13 @@ CIRCUITS = [
     [(40, 26), (226, 28), (262, 74), (196, 98), (250, 134), (60, 140), (16, 88)],
 ]
 
-COMPOUND = {"Python": RED, "TypeScript": YELLOW}
+COMPOUND = {"Python": RED, "PyTorch": RED, "TypeScript": YELLOW, "JavaScript": YELLOW}
 
 PROJECTS = [
-    ("interviewos", "P1", "InterviewOS", ["Adaptive AI technical interviews with a", "polished, real-time candidate experience."], ["TypeScript", "AI", "Web"]),
-    ("cricket", "P2", "Cricket Score Analysis", ["Exploring cricket scores and match", "patterns through Python data analysis."], ["Python", "Data"]),
-    ("hand-cricket", "P3", "Hand Cricket Game", ["The playground classic, rebuilt as an", "interactive terminal game."], ["Python", "CLI", "Game logic"]),
-    ("marks", "P4", "Student Marks Analyser", ["Turning raw student marks into clear", "performance insights and grade spreads."], ["Python", "Analytics"]),
+    ("ml4sci", "P1", "ML4SCI test solutions", ["Linear-attention ViT on CMS jet images (AUC", "0.967, mass MAE 16 GeV); lensing AUC 0.995."], ["Python", "PyTorch", "ML"]),
+    ("optinex", "P2", "OptiNex · SIH 2026", ["Virtual camera tracking for aligning mobile", "free-space optical terminals (ISRO)."], ["TypeScript", "CV", "Sim"]),
+    ("saakshi", "P3", "Saakshi", ["A voice-first wage witness for India's", "daily-wage workers. Your voice, your witness."], ["JavaScript", "Voice", "Web"]),
+    ("interviewos", "P4", "InterviewOS", ["Adaptive AI technical interviews with a", "polished, real-time candidate experience."], ["TypeScript", "AI", "Web"]),
 ]
 
 

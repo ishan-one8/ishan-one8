@@ -1,6 +1,7 @@
 """Pit-wall terminal card: a Red Bull-livery pixel portrait beside a driver readout.
 
     python3 scripts/portrait.py path/to/photo.jpg
+    python3 scripts/portrait.py --reuse     # keep the current pixels, re-render the text
 
 The photo itself stays out of the repo; only the pixelated result is written,
 to assets/portrait.svg.
@@ -26,12 +27,12 @@ TX = 392                             # readout column
 
 ROWS_TEXT = [
     ("Driver", "Ishan Kumar  ·  #18"),
-    ("Role", "Developer · Builder · Product thinker"),
+    ("Role", "Developer · ML for science · Open source"),
     ("Study", "B.Tech CSE, Newton School of Technology"),
     ("Based", "Bengaluru, India"),
-    ("Langs", "Python · TypeScript · JavaScript"),
+    ("Langs", "Python · PyTorch · TypeScript · JS"),
     ("Stack", "React · Next.js · Node.js · Git"),
-    ("Garage", "InterviewOS · Cricket Analysis · Hand Cricket"),
+    ("Garage", "ML4SCI · OptiNex · Saakshi · InterviewOS"),
     ("Fuel", "Red Bull, obviously"),
 ]
 
@@ -103,6 +104,20 @@ def pixels(path):
                        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             row.append(RIM if edge else RAMP[min(int(n[y, x] * len(RAMP)), len(RAMP) - 1)])
         grid.append(row)
+    return grid
+
+
+def grid_from_svg(path):
+    """The pixel grid of an already rendered portrait.svg (no photo needed)."""
+    import re
+    doc = open(path).read()
+    crt = doc[doc.index('<g class="crt">'):]
+    crt = crt[:crt.index("</g>")]
+    grid = [[None] * COLS for _ in range(ROWS)]
+    for x, y, w, c in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="[\d.]+" fill="(#[0-9A-Fa-f]+)"/>', crt):
+        gx, gy = round((float(x) - PX) / CELL), round((float(y) - PY) / CELL)
+        for k in range(round(float(w) / CELL)):
+            grid[gy][gx + k] = c
     return grid
 
 
@@ -214,4 +229,7 @@ def card(grid):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    print(write("portrait.svg", card(pixels(sys.argv[1]))))
+    import os
+    grid = (grid_from_svg(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "portrait.svg"))
+            if sys.argv[1] == "--reuse" else pixels(sys.argv[1]))
+    print(write("portrait.svg", card(grid)))

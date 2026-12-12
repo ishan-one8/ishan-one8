@@ -7,6 +7,7 @@ Runs daily in .github/workflows/stats.yml. Locally:
 import datetime as dt
 import json
 import os
+import urllib.parse
 import urllib.request
 
 from kit import F1, eyebrow, esc, measure, svg, tile, write
@@ -62,6 +63,92 @@ def fetch():
         calendar=calendar,
         active_days=sum(1 for w in calendar for d in w if d[2]),
     )
+
+
+# Open-source pull requests: everything authored in other people's repositories,
+# grouped by project. Practice repositories (first-PR walls) are left out.
+PRACTICE = {"firstcontributions", "NST-DEVFORGE", "ssagar1999"}
+PROJECT = {"sympy": "SymPy", "openfoodfacts": "Open Food Facts", "zulip": "Zulip", "pandas-dev": "pandas",
+           "OWASP": "OWASP Nest", "django": "Django", "github-linguist": "GitHub Linguist",
+           "RocketChat": "Rocket.Chat", "openSUSE": "Open Build Service", "vyncint": "reconverge",
+           "mkoskim": "mawe", "python": "CPython", "webpack": "webpack", "mdn": "MDN Web Docs"}
+
+
+def fetch_prs():
+    token = os.environ["GITHUB_TOKEN"]
+    out = {}
+    for state, q in (("merged", "is:merged"), ("open", "is:open")):
+        page, items = 1, []
+        while True:
+            url = (f"https://api.github.com/search/issues?per_page=100&page={page}&q="
+                   + urllib.parse.quote(f"is:pr author:{USER} -user:{USER} {q}"))
+            req = urllib.request.Request(url, headers={"Authorization": f"token {token}",
+                                                       "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                res = json.load(r)
+            items += res["items"]
+            if len(items) >= res["total_count"] or not res["items"]:
+                break
+            page += 1
+        for it in items:
+            owner, repo = it["repository_url"].split("/")[-2:]
+            if owner in PRACTICE:
+                continue
+            name = PROJECT.get(owner, repo)
+            row = out.setdefault(name, {"merged": 0, "open": 0})
+            row[state] += 1
+    return sorted(out.items(), key=lambda kv: (-kv[1]["merged"], -kv[1]["open"], kv[0]))
+
+
+def crew(projects):
+    """The open-source card: merged pull requests per project, one kerb block per PR."""
+    from f1 import race
+    def f(t):
+        g, lw = 16, 384
+        rx, rw = lw + g, W - lw - g
+        rows = projects[:8]
+        more = len(projects) - len(rows)
+        merged = sum(p["merged"] for _, p in projects)
+        review = sum(p["open"] for _, p in projects)
+        n_proj = sum(1 for _, p in projects if p["merged"])
+        H = 96 + 44 * len(rows) + (34 if more else 8)
+        parts = [tile(t, 0, 0, lw, H, glow=(0, H, t["red"])),
+                 eyebrow(t, 28, 44, "PIT CREW  ·  MERGED UPSTREAM"),
+                 f'<g class="rise">{race(26, 190, str(merged), 120, 900, "#FFFFFF")}</g>',
+                 race(30, 236, "PULL REQUESTS MERGED", 22, 700, t["yellow"], skew=False),
+                 f'<text class="f-race" x="30" y="266" font-size="17" fill="{t["text2"]}">into {n_proj} open-source projects,</text>',
+                 f'<text class="f-race" x="30" y="288" font-size="17" fill="{t["text2"]}">with {review} more in review.</text>',
+                 tile(t, rx, 0, rw, H, glow=(W, 0, t["blue"])),
+                 eyebrow(t, rx + 30, 44, "BY PROJECT  ·  ONE BLOCK PER MERGED PR")]
+        bx0, blk = rx + 250, 26
+        for i, (name, p) in enumerate(rows):
+            y = 92 + i * 44
+            blocks = "".join(
+                f'<path class="pop" style="animation-delay:{.05 * (i + k):.2f}s" d="M{bx0 + k * (blk + 4) + 6} {y - 16}H{bx0 + k * (blk + 4) + blk}'
+                f'L{bx0 + k * (blk + 4) + blk - 6} {y + 2}H{bx0 + k * (blk + 4)}Z" fill="{t["red"] if k % 2 == 0 else "#FFFFFF"}"/>'
+                for k in range(min(p["merged"], 12)))
+            review_blocks = "".join(
+                f'<path d="M{bx0 + (p["merged"] + k) * (blk + 4) + 6} {y - 16}H{bx0 + (p["merged"] + k) * (blk + 4) + blk}'
+                f'L{bx0 + (p["merged"] + k) * (blk + 4) + blk - 6} {y + 2}H{bx0 + (p["merged"] + k) * (blk + 4)}Z" '
+                f'fill="none" stroke="{t["yellow"]}" stroke-opacity=".8" stroke-dasharray="3 3"/>'
+                for k in range(min(p["open"], max(0, 12 - p["merged"]))))
+            label = f'{p["merged"]} merged' + (f'  ·  {p["open"]} in review' if p["open"] else "")
+            parts.append(f'<text class="f-race" x="{rx + 30}" y="{y}" font-size="20" font-weight="600" fill="#FFFFFF">{esc(name)}</text>'
+                         f'{blocks}{review_blocks}'
+                         f'<text class="f-mono" x="{W - 30}" y="{y - 2}" text-anchor="end" font-size="12" fill="{t["text3"]}">{label}</text>'
+                         f'<path d="M{rx + 30} {y + 14}H{W - 30}" stroke="#FFFFFF" stroke-opacity=".06"/>')
+        if more:
+            parts.append(f'<text class="f-mono" x="{rx + 30}" y="{H - 20}" font-size="11.5" letter-spacing="1.5" fill="{t["text3"]}">'
+                         f'+ {more} MORE PROJECTS  ·  DASHED = IN REVIEW  ·  UPDATES DAILY</text>')
+        css = """
+    .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+    .pop{transform-box:fill-box;transform-origin:left;animation:pop .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes pop{from{transform:scaleX(0);opacity:0;}}"""
+        listing = "; ".join(f'{n}: {p["merged"]} merged' + (f', {p["open"]} in review' if p["open"] else "") for n, p in projects)
+        return svg(t, W, H, "".join(parts), "Open source",
+                   f"{merged} pull requests merged into {n_proj} open-source projects, with {review} more in review. {listing}.", css)
+    return f
 
 
 def smooth(pts):
@@ -266,3 +353,6 @@ if __name__ == "__main__":
     print(json.dumps({k: v for k, v in data.items() if k not in ("weeks", "calendar")}, indent=1))
     write("stats.svg", card(data)(F1))
     write("activity.svg", heatmap(data)(F1))
+    projects = fetch_prs()
+    print(projects)
+    write("oss.svg", crew(projects)(F1))

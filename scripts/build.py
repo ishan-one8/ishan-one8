@@ -178,7 +178,7 @@ PY_LOGO = "M49 6C30 6 31 14 31 14V24H50V27H23C23 27 10 26 10 45C10 64 21 63 21 6
 CODE = [
     [("# ishan.py", "com")],
     [("class ", "kw"), ("Ishan", "fn"), (":", "")],
-    [("    craft = [", ""), ('"web products"', "str"), (", ", ""), ('"python tools"', "str"), (", ", ""), ('"ai experiments"', "str"), ("]", "")],
+    [("    craft = [", ""), ('"ml for science"', "str"), (", ", ""), ('"open source"', "str"), (", ", ""), ('"web products"', "str"), ("]", "")],
     [("    loop  = [", ""), ('"learn"', "str"), (", ", ""), ('"build"', "str"), (", ", ""), ('"ship"', "str"), (", ", ""), ('"improve"', "str"), ("]", "")],
     [],
     [("    def ", "kw"), ("build", "fn"), ("(self, idea):", "")],
@@ -229,10 +229,10 @@ def python_card(t):
   </g>
   <text class="f-sans" x="30" y="222" font-size="50" font-weight="600" letter-spacing="-2" fill="url(#headg)">Python <tspan class="f-serif" font-size="56" font-weight="400" letter-spacing="-.5" fill="url(#aur)">is home.</tspan></text>
   <g class="f-sans" font-size="15.5" fill="{t['text2']}">
-    <text x="32" y="260">Where most of my ideas start: scripts,</text>
-    <text x="32" y="283">data analysis, games and AI experiments.</text>
+    <text x="32" y="260">Where most of my work starts: ML models,</text>
+    <text x="32" y="283">data analysis and open-source fixes.</text>
   </g>
-  {eyebrow(t, 32, 314, "SCRIPTS  ·  DATA  ·  GAMES  ·  AI")}
+  {eyebrow(t, 32, 314, "PYTORCH  ·  DATA  ·  OPEN SOURCE")}
 
   <g clip-path="url(#ed)">
     <rect x="{ex}" y="{ey}" width="{ew}" height="{eh}" fill="{t['bg']}"/>
@@ -247,7 +247,7 @@ def python_card(t):
   <rect x="{ex + .5}" y="{ey + .5}" width="{ew - 1}" height="{eh - 1}" rx="15.5" stroke="{t['hair']}" stroke-opacity="{t['hair_op'] * 1.4:.2f}"/>"""
     code_text = " / ".join("".join(x for x, _ in l) for l in CODE if l)
     return svg(t, W, H, body, "Python is home",
-               "Primary language: Python, where most of my ideas start: scripts, data analysis, games and AI experiments. "
+               "Primary language: Python, where most of my work starts: ML models, data analysis and open-source fixes. "
                f"An editor shows ishan.py: {code_text}", css, defs)
 
 
