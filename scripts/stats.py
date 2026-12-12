@@ -76,7 +76,7 @@ PROJECT = {"sympy": "SymPy", "openfoodfacts": "Open Food Facts", "zulip": "Zulip
 
 def fetch_prs():
     token = os.environ["GITHUB_TOKEN"]
-    out = {}
+    out, recent = {}, []
     for state, q in (("merged", "is:merged"), ("open", "is:open")):
         page, items = 1, []
         while True:
@@ -97,7 +97,73 @@ def fetch_prs():
             name = PROJECT.get(owner, repo)
             row = out.setdefault(name, {"merged": 0, "open": 0})
             row[state] += 1
-    return sorted(out.items(), key=lambda kv: (-kv[1]["merged"], -kv[1]["open"], kv[0]))
+            if state == "merged" and owner in PROJECT:   # the feed shows open-source projects only
+                recent.append(dict(project=name, number=it["number"], title=it["title"], when=it["closed_at"]))
+    recent.sort(key=lambda r: r["when"], reverse=True)
+    return sorted(out.items(), key=lambda kv: (-kv[1]["merged"], -kv[1]["open"], kv[0])), recent[:5]
+
+
+def ago(iso):
+    d = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))).days
+    return "TODAY" if d < 1 else "1 DAY AGO" if d == 1 else f"{d} DAYS AGO" if d < 60 else f"{d // 30} MONTHS AGO"
+
+
+def clip(text, size, width, font="sans"):
+    if measure(text, size, font) <= width:
+        return text
+    while text and measure(text + "…", size, font) > width:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
+
+def control(recent, now):
+    """Race control: what I'm on right now (scripts/now.json) and the latest merged pull requests."""
+    from f1 import race
+    def f(t):
+        g, lw = 16, 384
+        rx, rw = lw + g, W - lw - g
+        H = 92 + 52 * len(recent) + 20
+        parts = [tile(t, 0, 0, lw, H, glow=(lw, 0, t["green"])),
+                 f'<circle class="ping" cx="34" cy="40" r="5" fill="{t["green"]}"/><circle cx="34" cy="40" r="5" fill="{t["green"]}"/>',
+                 eyebrow(t, 50, 44, "NOW RACING"),
+                 race(28, 92, "ON TRACK", 34, 900, "#FFFFFF")]
+        for i, item in enumerate(now["now"]):
+            y = 136 + i * 34
+            parts.append(f'<g class="rise" style="animation-delay:{.12 * i:.2f}s">'
+                         f'<path d="M30 {y - 13}H38L34 {y + 1}H26Z" fill="{t["red"]}"/>'
+                         f'<text class="f-race" x="48" y="{y}" font-size="17" font-weight="600" fill="{t["text"]}">{esc(clip(item, 17, lw - 76, "race"))}</text></g>')
+        yn = H - 56
+        parts.append(f'<path d="M28 {yn - 30}H{lw - 28}" stroke="#FFFFFF" stroke-opacity=".08"/>'
+                     + eyebrow(t, 30, yn - 6, "NEXT ON THE CALENDAR")
+                     + f'<text class="f-race" x="30" y="{yn + 22}" font-size="16" fill="{t["yellow"]}">{esc(clip(now["next"], 16, lw - 60, "race"))}</text>')
+        parts += [tile(t, rx, 0, rw, H, glow=(W, H, t["red"])),
+                  eyebrow(t, rx + 30, 44, "RACE CONTROL  ·  LATEST MERGED PULL REQUESTS")]
+        tag_w = max([measure(r["project"], 12.5, "race", weight=700) + 22 for r in recent] or [0])
+        num_w = max([measure(f'#{r["number"]}', 12.5, "mono") for r in recent] or [0])
+        tx_ = rx + 62 + tag_w + 14 + num_w + 18                     # one column for every title
+        for i, r in enumerate(recent):
+            y = 96 + i * 52
+            tag = r["project"]
+            tw_ = measure(tag, 12.5, "race", weight=700) + 22
+            flag = "".join(f'<rect x="{rx + 30 + (k % 3) * 6}" y="{y - 18 + (k // 3) * 6}" width="6" height="6" fill="{"#FFFFFF" if (k % 3 + k // 3) % 2 else "#0A0D16"}"/>'
+                           for k in range(9))
+            parts.append(f'<g class="rise" style="animation-delay:{.1 * i:.2f}s">{flag}'
+                         f'<rect x="{rx + 62}" y="{y - 19}" width="{tw_:.1f}" height="24" rx="5" fill="{t["red"]}" fill-opacity=".16" stroke="{t["red"]}" stroke-opacity=".5"/>'
+                         f'<text class="f-race" x="{rx + 73}" y="{y - 2}" font-size="12.5" font-weight="700" fill="#FFFFFF">{esc(tag)}</text>'
+                         f'<text class="f-mono" x="{rx + 62 + tag_w + 14:.1f}" y="{y - 2}" font-size="12.5" fill="{t["yellow"]}">#{r["number"]}</text>'
+                         f'<text class="f-sans" x="{tx_:.1f}" y="{y - 2}" font-size="14.5" fill="{t["text"]}">'
+                         f'{esc(clip(r["title"], 14.5, W - 30 - 120 - tx_))}</text>'
+                         f'<text class="f-mono" x="{W - 30}" y="{y - 2}" text-anchor="end" font-size="11" letter-spacing="1.2" fill="{t["text3"]}">{ago(r["when"])}</text>'
+                         f'<path d="M{rx + 30} {y + 16}H{W - 30}" stroke="#FFFFFF" stroke-opacity=".06"/></g>')
+        css = """
+    .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:none;}}
+    .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite;}
+    @keyframes ping{75%,100%{transform:scale(2.6);opacity:0;}}"""
+        feed = "; ".join(f'{r["project"]} #{r["number"]}: {r["title"]}' for r in recent)
+        return svg(t, W, H, "".join(parts), "Race control",
+                   f"Now racing: {', '.join(now['now'])}. Next: {now['next']}. Latest merged pull requests: {feed}.", css)
+    return f
 
 
 def crew(projects):
@@ -353,6 +419,8 @@ if __name__ == "__main__":
     print(json.dumps({k: v for k, v in data.items() if k not in ("weeks", "calendar")}, indent=1))
     write("stats.svg", card(data)(F1))
     write("activity.svg", heatmap(data)(F1))
-    projects = fetch_prs()
+    projects, recent = fetch_prs()
     print(projects)
     write("oss.svg", crew(projects)(F1))
+    now = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "now.json")))
+    write("control.svg", control(recent, now)(F1))

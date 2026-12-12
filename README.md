@@ -13,11 +13,11 @@
 
 **🛠️ Open source** · [30+ pull requests merged](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+-user%3Aishan-one8+is%3Amerged) into [Open Food Facts](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Aopenfoodfacts+is%3Amerged), [SymPy](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Asympy+is%3Amerged), [Zulip](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Azulip+is%3Amerged), [pandas](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Apandas-dev+is%3Amerged), [OWASP Nest](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3AOWASP+is%3Amerged) and more
 
-**🏁 Building** · [OptiNex](https://github.com/ishan-one8/netra) (Smart India Hackathon 2026, ISRO) · [Saakshi](https://github.com/ishan-one8/saakshi) · [InterviewOS](https://github.com/ishan-one8/interviewos-vicodathon)
+**🏎️ Building** · Founder of [Aevos Technologies](https://aevostech.com), an independent product company · [Sahaayak](https://sahaayak.co.in) · [OptiNex](https://github.com/ishan-one8/netra) (Smart India Hackathon 2026, ISRO) · [Saakshi](https://github.com/ishan-one8/saakshi) · [InterviewOS](https://github.com/ishan-one8/interviewos-vicodathon)
 
 <br />
 
-<img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/portrait.svg" alt="Pit wall terminal: a pixel-art portrait of Ishan in Red Bull Racing navy, red and yellow, beside a driver readout. Driver Ishan Kumar, number 18. Developer, ML for science, open source. B.Tech CSE at Newton School of Technology, Bengaluru. Python, PyTorch, TypeScript, JavaScript. On track, open to build." width="100%" />
+<img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/portrait.svg" alt="Pit wall terminal: a pixel-art portrait of Ishan in Red Bull Racing navy, red and yellow, beside a driver readout. Driver Ishan Kumar, number 18. Developer, ML for science, open source. B.Tech CSE at Newton School of Technology, Bengaluru. Python, PyTorch, TypeScript, JavaScript. Founder, Aevos Technologies. On track, open to build." width="100%" />
 
 <br /><br />
 
@@ -25,15 +25,16 @@
 
 <img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/about.svg" alt="Driver profile: Ishan Kumar, number 18. Developer, ML for science, open source. Speciality: Python, PyTorch and web products. Race plan: learn, build, ship, improve. On track and open to build." width="100%" />
 
+<a href="https://aevostech.com"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/aevos.svg" alt="The constructor: Aevos Technologies, founded by Ishan — an independent product company from Bengaluru building Campus Matrix, Sahaayak, InterviewOS and GestureDrift. Visit aevostech.com." width="100%" /></a>
+
 <br />
 
 <img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/section-work.svg" alt="02 — The garage: projects" width="100%" />
 
 <a href="https://github.com/ishan-one8/ml4sci-prep"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-ml4sci.svg" alt="P1 — ML4SCI test solutions: a linear-attention ViT on CMS jet images (AUC 0.967, mass MAE 16 GeV) and gravitational-lens classification (AUC 0.995). Python, PyTorch, ML." width="49%" /></a>
 <a href="https://github.com/ishan-one8/netra"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-optinex.svg" alt="P2 — OptiNex, Smart India Hackathon 2026: virtual camera tracking for aligning mobile free-space optical terminals, a problem from ISRO. TypeScript, computer vision, simulation." width="49%" /></a>
-<a href="https://github.com/ishan-one8/saakshi"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-saakshi.svg" alt="P3 — Saakshi: a voice-first wage witness for India's daily-wage workers. JavaScript, voice, web." width="49%" /></a>
-<a href="https://github.com/ishan-one8/interviewos-vicodathon"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-interviewos.svg" alt="P4 — InterviewOS: adaptive AI technical interviews with a polished, real-time candidate experience. TypeScript, AI, Web." width="49%" /></a>
-
+<a href="https://sahaayak.co.in"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-sahaayak.svg" alt="P3 — Sahaayak: lost items, civic issues and campus tools in one verified community space. Live at sahaayak.co.in. React, Supabase." width="49%" /></a>
+<a href="https://github.com/ishan-one8/saakshi"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/project-saakshi.svg" alt="P4 — Saakshi: a voice-first wage witness for India's daily-wage workers. JavaScript, voice, web." width="49%" /></a>
 <a href="https://github.com/ishan-one8?tab=repositories"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/btn-repos.svg" alt="All repositories" height="44" /></a>
 
 <br /><br />
@@ -41,6 +42,8 @@
 <img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/section-oss.svg" alt="03 — Pit crew: open source" width="100%" />
 
 <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+-user%3Aishan-one8+is%3Amerged"><img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/oss.svg" alt="Open source: pull requests merged into other projects, grouped by project, with the ones still in review. Updates daily from GitHub." width="100%" /></a>
+
+<img src="https://raw.githubusercontent.com/ishan-one8/ishan-one8/main/assets/control.svg" alt="Race control: what Ishan is working on right now and his latest merged pull requests, refreshed from GitHub every six hours." width="100%" />
 
 <sub>Merged work in <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Aopenfoodfacts+is%3Amerged">Open Food Facts</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Asympy+is%3Amerged">SymPy</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Azulip+is%3Amerged">Zulip</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3Apandas-dev+is%3Amerged">pandas</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+org%3AOWASP+is%3Amerged">OWASP Nest</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+repo%3Avyncint/reconverge+is%3Amerged">reconverge</a> · <a href="https://github.com/search?type=pullrequests&q=is%3Apr+author%3Aishan-one8+repo%3Agithub-linguist/linguist+is%3Amerged">GitHub Linguist</a></sub>
 

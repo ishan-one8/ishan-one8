@@ -31,8 +31,8 @@ ROWS_TEXT = [
     ("Study", "B.Tech CSE, Newton School of Technology"),
     ("Based", "Bengaluru, India"),
     ("Langs", "Python · PyTorch · TypeScript · JS"),
-    ("Stack", "React · Next.js · Node.js · Git"),
-    ("Garage", "ML4SCI · OptiNex · Saakshi · InterviewOS"),
+    ("Team", "Founder, Aevos Technologies"),
+    ("Garage", "ML4SCI · OptiNex · Sahaayak · Saakshi"),
     ("Fuel", "Red Bull, obviously"),
 ]
 

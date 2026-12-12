@@ -310,8 +310,8 @@ COMPOUND = {"Python": RED, "PyTorch": RED, "TypeScript": YELLOW, "JavaScript": Y
 PROJECTS = [
     ("ml4sci", "P1", "ML4SCI test solutions", ["Linear-attention ViT on CMS jet images (AUC", "0.967, mass MAE 16 GeV); lensing AUC 0.995."], ["Python", "PyTorch", "ML"]),
     ("optinex", "P2", "OptiNex · SIH 2026", ["Virtual camera tracking for aligning mobile", "free-space optical terminals (ISRO)."], ["TypeScript", "CV", "Sim"]),
-    ("saakshi", "P3", "Saakshi", ["A voice-first wage witness for India's", "daily-wage workers. Your voice, your witness."], ["JavaScript", "Voice", "Web"]),
-    ("interviewos", "P4", "InterviewOS", ["Adaptive AI technical interviews with a", "polished, real-time candidate experience."], ["TypeScript", "AI", "Web"]),
+    ("sahaayak", "P3", "Sahaayak", ["Lost items, civic issues and campus tools", "in one verified community. Live and free."], ["React", "Supabase", "Community"]),
+    ("saakshi", "P4", "Saakshi", ["A voice-first wage witness for India's", "daily-wage workers. Your voice, your witness."], ["JavaScript", "Voice", "Web"]),
 ]
 
 
@@ -366,6 +366,63 @@ def project(i, slug, pos, title, desc, tags):
   {chevron(CW - 54, 241, YELLOW, 1.1)}{chevron(CW - 46, 241, YELLOW, 1.1)}"""
     return svg(T, CW, CH, f"<defs>{STRIPES}</defs>" + body, f"{pos} — {title}",
                f"{pos}: {title}. {' '.join(desc)} Built with {', '.join(tags)}. Drawn as a race circuit with a car lapping it.", css, defs)
+
+
+# ───────────────────────── constructor (Aevos) ─────────────────────────
+AEVOS_PRODUCTS = [
+    ("01", "Campus Matrix", "EDUCATION"),
+    ("02", "Sahaayak", "COMMUNITY"),
+    ("03", "InterviewOS", "ADAPTIVE AI"),
+    ("04", "GestureDrift", "MOTION"),
+]
+
+
+def constructor():
+    """The team behind the driver: Aevos Technologies, Ishan's product company."""
+    H = 330
+    lw = 560
+    parts = [tile(T, 0, 0, W, H, glow=(lw * .45, H, RED))]
+    parts.append(f'''
+  <g clip-path="url(#tc0_0)">
+    <rect x="{W - 170}" y="-20" width="210" height="{H + 40}" fill="url(#livery)" opacity=".18"/>
+    <circle cx="{W - 260}" cy="0" r="220" fill="{BLUE}" opacity=".22" filter="url(#blur)"/>
+  </g>
+  {eyebrow(T, 32, 46, "THE CONSTRUCTOR  ·  FOUNDED BY #18")}
+  {race(28, 140, "AEVOS", 92, 900, "#FFFFFF")}
+  {race(34, 176, "TECHNOLOGIES", 22, 700, YELLOW, extra='letter-spacing="6"')}
+  <g class="f-race" font-size="17" fill="{T['text2']}">
+    <text x="32" y="216">An independent product company from Bengaluru.</text>
+    <text x="32" y="238">Products built to move people.</text>
+  </g>
+  <g transform="translate(32 262)">
+    <path d="M10 0H236L226 40H0Z" fill="{RED}"/>
+    {race(22, 26, "AEVOSTECH.COM", 17, 900, "#FFFFFF", skew=False)}
+    {chevron(196, 20, "#FFFFFF", 1.1)}{chevron(206, 20, YELLOW, 1.1)}
+  </g>
+  <text class="f-mono" x="290" y="288" font-size="11" letter-spacing="1.8" fill="{T['text3']}">TEAM PRINCIPAL  ·  ISHAN KUMAR</text>''')
+    gx, gy, cw, ch, gap = lw + 20, 34, (W - lw - 20 - 32 - 14) / 2, 118, 14
+    for i, (num, name, cat) in enumerate(AEVOS_PRODUCTS):
+        x = gx + (i % 2) * (cw + gap)
+        y = gy + (i // 2) * (ch + gap)
+        parts.append(f'''
+  <g class="rise" style="animation-delay:{.12 * i:.2f}s">
+    <rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="14" fill="#0B1330" stroke="#2A3A6B"/>
+    <path d="M{x:.1f} {y + 14}A14 14 0 0 1 {x + 14:.1f} {y}H{x + 64:.1f}L{x + 54:.1f} {y + 36}H{x:.1f}Z" fill="{RED if i % 2 == 0 else YELLOW}"/>
+    {race(x + 28, y + 26, num, 18, 900, "#FFFFFF" if i % 2 == 0 else "#0A0D16", "middle")}
+    {race(x + 22, y + 76, name, 26, 700, "#FFFFFF", skew=False)}
+    <text class="f-mono" x="{x + 23:.1f}" y="{y + 100}" font-size="11" letter-spacing="2" fill="{T['text3']}">{cat}</text>
+    <circle class="ping" cx="{x + cw - 24:.1f}" cy="{y + 22}" r="4" fill="{T['green']}"/><circle cx="{x + cw - 24:.1f}" cy="{y + 22}" r="4" fill="{T['green']}"/>
+  </g>''')
+    defs = f"""{STRIPES}"""
+    css = """
+    .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+    .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite;}
+    @keyframes ping{75%,100%{transform:scale(2.6);opacity:0;}}"""
+    names = ", ".join(f"{n} ({c.lower()})" for _, n, c in AEVOS_PRODUCTS)
+    return svg(T, W, H, "".join(parts), "The constructor: Aevos Technologies",
+               "Aevos Technologies, founded by Ishan: an independent product company from Bengaluru, "
+               f"building products that move people. Products: {names}. aevostech.com", css, defs)
 
 
 # ───────────────────────── footer ─────────────────────────

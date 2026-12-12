@@ -258,6 +258,7 @@ if __name__ == "__main__":
     made = [
         write("hero.svg", f1.hero(redbull_logo, RB_W)),
         write("about.svg", f1.driver(redbull_logo, RB_W)),
+        write("aevos.svg", f1.constructor()),
         write("toolkit.svg", toolkit(F1)),
         write("python.svg", python_card(F1)),
         write("footer.svg", f1.footer(redbull_logo, RB_W)),
